@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-syosetsuka-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSyosetsuka",
+  "ontologySha256": "3a05ad26730a2dc231e513886a84c29e52fb9c10e7b0e0d024640c269294f688",
+  "ontologyMetadataSha256": "343a457c9eca4d33bf14b0eab3bf33cb8177c1a5e5789e9d573ea096dffdee74",
+  "sdkTreeSha256": "cced9fa7ab73342301dc0f46132806b8813942bb4502cd9c75eaea001ad77fd8",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fefb03ab2284f0209726874d2351933c2f6a2613954224bcd547bdfa674685a9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8dee3ca9ec9150a913c0830b6dc971e4310be4e729422fd0289d06ef3dca3039"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "edbe5bef62479453a180903b9a9b2fbfd43512e011c47ad45cb373a1d8c31010"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveKakushuRecord.ts",
+      "sha256": "870336fc6b41868dda62b59e9e59f6b46c8da80f498d67b9e4a03d99af6127cf"
+    },
+    {
+      "path": "sdk/ontology/actions/createSakushaPersona.ts",
+      "sha256": "30e9d075e500758835674b46f47b222bcd957aacf4fdf5b5ddfed0375947c5f7"
+    },
+    {
+      "path": "sdk/ontology/actions/generateWaChapter.ts",
+      "sha256": "8f4d1133b1456f4359d608c6e92bd1cdb519eb4577ea18bf2616cba29bd6bc8f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKakushuGraph.ts",
+      "sha256": "6e92f0839bdfdbf0c93a36240f169e9f3f20a16c54c42736ae3e3178be6d22a1"
+    },
+    {
+      "path": "sdk/ontology/actions/scaffoldSakuhin.ts",
+      "sha256": "41ce5a9a6eafdd01a2ffbbbadcc93cf4979116d4da7a640e4ff613c9ae9abab7"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyWaIntegrity.ts",
+      "sha256": "78f8ba65d6b5ef6c14dc7434ad2a6c7ee50a48ab6b4367460d32563660e3f232"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c8098df29a118f382ec34555d8f0e5e95125f720f47a32ee082bf1707557b939"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "628598c2fdb0460656e3a5b860748026eb2d92267becfdd4a1ef5aa4e963b3be"
+    },
+    {
+      "path": "sdk/ontology/objects/KakushuServer.ts",
+      "sha256": "4e63e7761898ba9bd368fc22c9cad3ddc778212d10ad05700f1700ddbf96d37c"
+    },
+    {
+      "path": "sdk/ontology/objects/KakushuStore.ts",
+      "sha256": "dee7aedf817a6b753d89ab30390e37eb1e0ff72385ace4609cb1c653a247bfcd"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaGraph.ts",
+      "sha256": "ccb716d00372999ab9d0cd7b355bf2dd414dc75391c12872f764df277ec922a1"
+    },
+    {
+      "path": "sdk/ontology/objects/Sakuhin.ts",
+      "sha256": "62427b40083a97c55d7c2c8c7b00c620efc3e3c602fdce7f5d0d390cd22d06fd"
+    },
+    {
+      "path": "sdk/ontology/objects/Sakusha.ts",
+      "sha256": "3a04d7c6cfa01be6c6ebc75a698332bfdc89ada6a86d5ee5b65089283f61e093"
+    },
+    {
+      "path": "sdk/ontology/objects/Wa.ts",
+      "sha256": "cc8f0cabb4f38f804a9b5b3abe5eb7ed9acedd7df9e9f1365a742406762ba37f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
