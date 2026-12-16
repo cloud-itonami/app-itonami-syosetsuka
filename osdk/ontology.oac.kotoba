@@ -6,59 +6,67 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-syosetsuka")
   (:iri-base "https://itonami.cloud/ns/syosetsuka-ai-web-novel#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :syosetsuka-ai-web-novel/Sakusha
     (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/penName :syosetsuka-ai-web-novel/styleSeed :syosetsuka-ai-web-novel/generationCount :syosetsuka-ai-web-novel/isActive :syosetsuka-ai-web-novel/lastActiveAt])
-    (:invariant "Every Sakusha must have a non-empty styleSeed and isActive must be true before any Sakuhin can be scaffolded under it.")
-    (:meaning "Supply-side author entity that encapsulates AI generation parameters and creative identity."))
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/personaName :syosetsuka-ai-web-novel/genrePreference :syosetsuka-ai-web-novel/writingStyleSeed :syosetsuka-ai-web-novel/isActive])
+    (:invariant "A SakushaPersona must have exactly one writingStyleSeed and cannot be modified after activation.")
+    (:meaning "Deterministic author identity governing LLM output style and genre constraints."))
 
   (class :syosetsuka-ai-web-novel/Sakuhin
     (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/title :syosetsuka-ai-web-novel/genreCode :syosetsuka-ai-web-novel/chapterCount :syosetsuka-ai-web-novel/wordCountTotal :syosetsuka-ai-web-novel/isPublished])
-    (:invariant "A Sakuhin must have at least one Wa chapter before isPublished can be set to true.")
-    (:meaning "Serialized novel artifact that aggregates chapters and tracks publication state."))
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/title :syosetsuka-ai-web-novel/synopsis :syosetsuka-ai-web-novel/chapterCount :syosetsuka-ai-web-novel/isSerialized :syosetsuka-ai-web-novel/lastPublishedAt])
+    (:invariant "A WaChapter's integrityDigest must be computed at generation time and cannot be altered post-verification.")
+    (:meaning "Atomic unit of serialized narrative content subject to integrity verification."))
 
   (class :syosetsuka-ai-web-novel/Wa
     (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/chapterNumber :syosetsuka-ai-web-novel/wordCount :syosetsuka-ai-web-novel/graphHash :syosetsuka-ai-web-novel/isVerified :syosetsuka-ai-web-novel/generatedAt])
-    (:invariant "A Wa must have a non-null graphHash and isVerified must be true before it can be linked to a KakushuStore record.")
-    (:meaning "Atomic unit of generated fiction content produced through the deterministic graph pipeline."))
-
-  (class :syosetsuka-ai-web-novel/KotobaGraph
-    (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
-    (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/graphName :syosetsuka-ai-web-novel/nodeCount :syosetsuka-ai-web-novel/edgeCount :syosetsuka-ai-web-novel/isDeterministic :syosetsuka-ai-web-novel/lastModifiedAt])
-    (:invariant "A KotobaGraph must have isDeterministic set to true and nodeCount greater than zero to be registered on a KakushuServer.")
-    (:meaning "Declarative graph specification in the Kotoba DSL that defines deterministic content generation pipelines."))
-
-  (class :syosetsuka-ai-web-novel/KakushuStore
-    (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
-    (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/storeKey :syosetsuka-ai-web-novel/payloadSizeBytes :syosetsuka-ai-web-novel/checksum :syosetsuka-ai-web-novel/isArchived :syosetsuka-ai-web-novel/storedAt])
-    (:invariant "A KakushuStore record must have a non-empty checksum and payloadSizeBytes greater than zero before isArchived can be set.")
-    (:meaning "Persistence record in the CACAO store that tracks content artifact provenance and integrity."))
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/chapterNumber :syosetsuka-ai-web-novel/wordCount :syosetsuka-ai-web-novel/integrityDigest :syosetsuka-ai-web-novel/isVerified :syosetsuka-ai-web-novel/generatedAt])
+    (:invariant "Each KotobaGraph must be uniquely identified by graphName within a single KakushuStore.")
+    (:meaning "Central registry of Kotoba S-form graph definitions enabling deterministic graph resolution."))
 
   (class :syosetsuka-ai-web-novel/KakushuServer
     (:extends [:kotoba/Resource])
-    (:implements [:syosetsuka-ai-web-novel/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :syosetsuka-ai-web-novel/entityId)
-    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/hostname :syosetsuka-ai-web-novel/port :syosetsuka-ai-web-novel/registeredGraphCount :syosetsuka-ai-web-novel/isHealthy :syosetsuka-ai-web-novel/startedAt])
-    (:invariant "A KakushuServer must have isHealthy set to true and registeredGraphCount greater than zero to accept new graph registrations.")
-    (:meaning "Runtime server process that hosts and serves registered Kotoba graphs via HTTP and XRPC."))
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/serverName :syosetsuka-ai-web-novel/graphCount :syosetsuka-ai-web-novel/isHealthy :syosetsuka-ai-web-novel/lastHealthCheckAt])
+    (:invariant "A KakushuServer must respond to health probes within 5 seconds or be marked unhealthy.")
+    (:meaning "Health probe contract ensuring the graph server reports operational status."))
 
-  (relation :syosetsuka-ai-web-novel/sakushaProducesSakuhin
+  (class :syosetsuka-ai-web-novel/KakushuStore
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :syosetsuka-ai-web-novel/entityId)
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/storeName :syosetsuka-ai-web-novel/recordCount :syosetsuka-ai-web-novel/isArchived :syosetsuka-ai-web-novel/archivedAt])
+    (:invariant "Chapters within a Sakuhin must have strictly monotonically increasing chapterNumber values.")
+    (:meaning "Serialization lifecycle contract governing chapter publication ordering and continuity."))
+
+  (class :syosetsuka-ai-web-novel/KotobaGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :syosetsuka-ai-web-novel/entityId)
+    (:required [:syosetsuka-ai-web-novel/entityId :syosetsuka-ai-web-novel/graphName :syosetsuka-ai-web-novel/graphType :syosetsuka-ai-web-novel/nodeCount :syosetsuka-ai-web-novel/isRegistered :syosetsuka-ai-web-novel/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Kotoba S-form graph definition registered in the Kakushu graph server for deterministic resolution."))
+
+  (relation :syosetsuka-ai-web-novel/sakushaOwnsSakuhin
     (:from :syosetsuka-ai-web-novel/Sakusha)
     (:to :syosetsuka-ai-web-novel/Sakuhin)
     (:foreign-key :syosetsuka-ai-web-novel/entityId))
@@ -68,55 +76,67 @@
     (:to :syosetsuka-ai-web-novel/Wa)
     (:foreign-key :syosetsuka-ai-web-novel/entityId))
 
-  (relation :syosetsuka-ai-web-novel/waGeneratedByGraph
-    (:from :syosetsuka-ai-web-novel/Wa)
-    (:to :syosetsuka-ai-web-novel/KotobaGraph)
-    (:foreign-key :syosetsuka-ai-web-novel/entityId))
-
-  (relation :syosetsuka-ai-web-novel/waStoredInKakushu
-    (:from :syosetsuka-ai-web-novel/Wa)
+  (relation :syosetsuka-ai-web-novel/kakushuServerHostsStore
+    (:from :syosetsuka-ai-web-novel/KakushuServer)
     (:to :syosetsuka-ai-web-novel/KakushuStore)
     (:foreign-key :syosetsuka-ai-web-novel/entityId))
 
-  (relation :syosetsuka-ai-web-novel/kakushuServerRegistersGraph
+  (relation :syosetsuka-ai-web-novel/kakushuStoreRegistersGraph
+    (:from :syosetsuka-ai-web-novel/KakushuStore)
+    (:to :syosetsuka-ai-web-novel/KotobaGraph)
+    (:foreign-key :syosetsuka-ai-web-novel/entityId))
+
+  (relation :syosetsuka-ai-web-novel/kakushuServerServesGraph
     (:from :syosetsuka-ai-web-novel/KakushuServer)
     (:to :syosetsuka-ai-web-novel/KotobaGraph)
     (:foreign-key :syosetsuka-ai-web-novel/entityId))
+
+  (cross-relation :syosetsuka-ai-web-novel/syosetsukaAiWebNovelToRepositoryAnchor
+    (:from :syosetsuka-ai-web-novel/Sakusha)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :syosetsuka-ai-web-novel/repositoryAnchorId))
+
+  (cross-relation :syosetsuka-ai-web-novel/syosetsukaAiWebNovelToCanonicalParent
+    (:from :syosetsuka-ai-web-novel/Sakusha)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :syosetsuka-ai-web-novel/canonicalTargetId))
 
   (action :syosetsuka-ai-web-novel/create-sakusha-persona
     (:target :syosetsuka-ai-web-novel/Sakusha)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new AI author persona with a deterministic style seed for content generation."))
+    (:meaning "Registers a new AI author persona with genre preference and deterministic writing style seed."))
 
   (action :syosetsuka-ai-web-novel/scaffold-sakuhin
     (:target :syosetsuka-ai-web-novel/Sakuhin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new serialized work record linked to an author persona and initializes the chapter pipeline."))
+    (:meaning "Creates a new serialized work skeleton linked to an author persona, ready for chapter generation."))
 
   (action :syosetsuka-ai-web-novel/generate-wa-chapter
     (:target :syosetsuka-ai-web-novel/Wa)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash."))
+    (:meaning "Triggers AI generation of a new chapter for a serialized work, computing the integrity digest."))
 
   (action :syosetsuka-ai-web-novel/verify-wa-integrity
     (:target :syosetsuka-ai-web-novel/Wa)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs verify_store validation against a generated chapter to confirm deterministic reproducibility."))
+    (:meaning "Runs SHA-256 digest verification on a chapter to confirm content integrity and mark it as verified."))
 
   (action :syosetsuka-ai-web-novel/register-kakushu-graph
     (:target :syosetsuka-ai-web-novel/KotobaGraph)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new graph definition in the syosetsuka registry for server-side orchestration."))
+    (:meaning "Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution."))
 
   (action :syosetsuka-ai-web-novel/archive-kakushu-record
     (:target :syosetsuka-ai-web-novel/KakushuStore)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a Kakushu store record as archived after its associated chapter has been published."))
+    (:meaning "Archives a Kakushu store, freezing its record set and marking it as no longer active."))
 
 )

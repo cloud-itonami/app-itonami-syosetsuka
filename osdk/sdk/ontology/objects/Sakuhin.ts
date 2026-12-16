@@ -18,25 +18,34 @@ import type {
 
 export namespace Sakuhin {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chapterCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'genreCode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'isSerialized'
+    | 'lastPublishedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'synopsis'
     | 'title'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCountTotal';
+    | 'validationDigest';
 
   export interface Links {
+    readonly authorPersona: $SingleLinkAccessor<Sakusha>;
     readonly chapters: Wa.ObjectSet;
-    readonly producingAuthor: $SingleLinkAccessor<Sakusha>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +79,39 @@ export namespace Sakuhin {
     /**
      *   property status: active
      *
-     *   display name: 'GenreCode'
-     */
-    readonly genreCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsSerialized'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isSerialized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastPublishedAt'
+     */
+    readonly lastPublishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Synopsis'
+     */
+    readonly synopsis: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +130,6 @@ export namespace Sakuhin {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCountTotal'
-     */
-    readonly wordCountTotal: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface Sakuhin extends $ObjectTypeDefinition {
     strictProps: Sakuhin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Sakuhin';
-    description: 'A serialized web novel work produced by an AI author persona, containing one or more chapters.';
+    description: 'A serialized web novel work composed of multiple chapters, owned by an author persona.';
     displayName: 'Serialized Work';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface Sakuhin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      authorPersona: $ObjectMetadata.Link<Sakusha, false>;
       chapters: $ObjectMetadata.Link<Wa, true>;
-      producingAuthor: $ObjectMetadata.Link<Sakusha, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +221,39 @@ export interface Sakuhin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenreCode'
-       */
-      genreCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsSerialized'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSerialized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastPublishedAt'
+       */
+      lastPublishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Synopsis'
+       */
+      synopsis: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +272,6 @@ export interface Sakuhin extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCountTotal'
-       */
-      wordCountTotal: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.Sakuhin';
     status: 'ACTIVE';

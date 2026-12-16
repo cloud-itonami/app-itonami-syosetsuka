@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace archiveKakushuRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checksum: {
-      displayName: 'Checksum';
+    archivedAt: {
+      displayName: 'ArchivedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -50,23 +56,29 @@ export namespace archiveKakushuRecord {
     isArchived: {
       displayName: 'IsArchived';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    payloadSizeBytes: {
-      displayName: 'PayloadSizeBytes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordCount: {
+      displayName: 'RecordCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    storedAt: {
-      displayName: 'StoredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    storeKey: {
-      displayName: 'StoreKey';
+    storeName: {
+      displayName: 'StoreName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,12 @@ export namespace archiveKakushuRecord {
   };
 
   /**
-   * Marks a Kakushu store record as archived after its associated chapter has been published.
+   * Archives a Kakushu store, freezing its record set and marking it as no longer active.
    */
   export interface Params {
-    readonly checksum: ActionParam.PrimitiveType<'string'>;
+    readonly archivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +115,15 @@ export namespace archiveKakushuRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isArchived: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly payloadSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly storedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly recordCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly storeKey: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly storeName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace archiveKakushuRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Kakushu store record as archived after its associated chapter has been published.
+     * Archives a Kakushu store, freezing its record set and marking it as no longer active.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: archiveKakushuRecord.Params,
@@ -132,30 +148,32 @@ export namespace archiveKakushuRecord {
 }
 
 /**
- * Marks a Kakushu store record as archived after its associated chapter has been published.
+ * Archives a Kakushu store, freezing its record set and marking it as no longer active.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checksum
+ * @param {ActionParam.PrimitiveType<"timestamp">} [archivedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
- * @param {ActionParam.PrimitiveType<"integer">} payloadSizeBytes
- * @param {ActionParam.PrimitiveType<"timestamp">} [storedAt]
- * @param {ActionParam.PrimitiveType<"string">} storeKey
+ * @param {ActionParam.PrimitiveType<"boolean">} isArchived
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} recordCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} storeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface archiveKakushuRecord extends ActionDefinition<archiveKakushuRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'archiveKakushuRecord';
-    description: 'Marks a Kakushu store record as archived after its associated chapter has been published.';
-    displayName: 'Archive Store Record';
+    description: 'Archives a Kakushu store, freezing its record set and marking it as no longer active.';
+    displayName: 'Archive Kakushu Record';
     modifiedEntities: {
       KakushuStore: {
         created: true;

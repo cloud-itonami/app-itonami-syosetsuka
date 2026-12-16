@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scaffoldSakuhin {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chapterCount: {
       displayName: 'ChapterCount';
       multiplicity: false;
@@ -41,23 +47,41 @@ export namespace scaffoldSakuhin {
       nullable: false;
       type: 'string';
     };
-    genreCode: {
-      displayName: 'GenreCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isSerialized: {
+      displayName: 'IsSerialized';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastPublishedAt: {
+      displayName: 'LastPublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    synopsis: {
+      displayName: 'Synopsis';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -77,18 +101,14 @@ export namespace scaffoldSakuhin {
       nullable: false;
       type: 'string';
     };
-    wordCountTotal: {
-      displayName: 'WordCountTotal';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.
+   * Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chapterCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,25 +119,29 @@ export namespace scaffoldSakuhin {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly genreCode: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSerialized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastPublishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly synopsis: ActionParam.PrimitiveType<'string'>;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCountTotal?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.
+     * Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scaffoldSakuhin.Params,
@@ -132,29 +156,32 @@ export namespace scaffoldSakuhin {
 }
 
 /**
- * Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.
+ * Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chapterCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} genreCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSerialized]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastPublishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} synopsis
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCountTotal]
  */
 export interface scaffoldSakuhin extends ActionDefinition<scaffoldSakuhin.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scaffoldSakuhin';
-    description: 'Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.';
+    description: 'Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.';
     displayName: 'Scaffold Serialized Work';
     modifiedEntities: {
       Sakuhin: {

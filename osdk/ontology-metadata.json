@@ -2,8 +2,8 @@
   "actionTypes": {
     "archive-kakushu-record": {
       "apiName": "archive-kakushu-record",
-      "description": "Marks a Kakushu store record as archived after its associated chapter has been published.",
-      "displayName": "Archive Store Record",
+      "description": "Archives a Kakushu store, freezing its record set and marking it as no longer active.",
+      "displayName": "Archive Kakushu Record",
       "operations": [
         {
           "objectTypeApiName": "KakushuStore",
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "checksum": {
+        "archivedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ArchivedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Checksum",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -115,34 +124,43 @@
           },
           "description": "",
           "displayName": "IsArchived",
-          "required": false,
-          "typeClasses": []
-        },
-        "payloadSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PayloadSizeBytes",
           "required": true,
           "typeClasses": []
         },
-        "storeKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StoreKey",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordCount",
           "required": true,
           "typeClasses": []
         },
-        "storedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StoredAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "storeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StoreName",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "create-sakusha-persona": {
       "apiName": "create-sakusha-persona",
-      "description": "Registers a new AI author persona with a deterministic style seed for content generation.",
+      "description": "Registers a new AI author persona with genre preference and deterministic writing style seed.",
       "displayName": "Create Author Persona",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -232,12 +259,12 @@
             }
           }
         },
-        "generationCount": {
+        "genrePreference": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GenerationCount",
+          "displayName": "GenrePreference",
           "required": true,
           "typeClasses": []
         },
@@ -285,31 +312,31 @@
           "required": false,
           "typeClasses": []
         },
-        "lastActiveAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastActiveAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "penName": {
+        "personaName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PenName",
+          "displayName": "PersonaName",
           "required": true,
           "typeClasses": []
         },
-        "styleSeed": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StyleSeed",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -329,6 +356,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "writingStyleSeed": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WritingStyleSeed",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.create-sakusha-persona",
@@ -336,7 +372,7 @@
     },
     "generate-wa-chapter": {
       "apiName": "generate-wa-chapter",
-      "description": "Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.",
+      "description": "Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.",
       "displayName": "Generate Chapter",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterNumber": {
           "dataType": {
             "type": "integer"
@@ -452,12 +497,12 @@
             }
           }
         },
-        "graphHash": {
+        "integrityDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GraphHash",
+          "displayName": "IntegrityDigest",
           "required": true,
           "typeClasses": []
         },
@@ -467,6 +512,24 @@
           },
           "description": "",
           "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
     },
     "register-kakushu-graph": {
       "apiName": "register-kakushu-graph",
-      "description": "Registers a new graph definition in the syosetsuka registry for server-side orchestration.",
+      "description": "Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.",
       "displayName": "Register Kotoba Graph",
       "operations": [
         {
@@ -512,21 +575,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "edgeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EdgeCount",
           "required": true,
           "typeClasses": []
         },
@@ -619,21 +682,21 @@
           "required": true,
           "typeClasses": []
         },
-        "isDeterministic": {
+        "graphType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GraphType",
+          "required": true,
+          "typeClasses": []
+        },
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeterministic",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "IsRegistered",
           "required": false,
           "typeClasses": []
         },
@@ -644,6 +707,33 @@
           "description": "",
           "displayName": "NodeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +760,7 @@
     },
     "scaffold-sakuhin": {
       "apiName": "scaffold-sakuhin",
-      "description": "Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.",
+      "description": "Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.",
       "displayName": "Scaffold Serialized Work",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterCount": {
           "dataType": {
             "type": "integer"
@@ -742,15 +841,6 @@
             }
           }
         },
-        "genreCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GenreCode",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -786,13 +876,49 @@
             }
           }
         },
-        "isPublished": {
+        "isSerialized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsSerialized",
           "required": false,
+          "typeClasses": []
+        },
+        "lastPublishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastPublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "synopsis": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Synopsis",
+          "required": true,
           "typeClasses": []
         },
         "title": {
@@ -821,15 +947,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wordCountTotal": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCountTotal",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.scaffold-sakuhin",
@@ -837,7 +954,7 @@
     },
     "verify-wa-integrity": {
       "apiName": "verify-wa-integrity",
-      "description": "Runs verify_store validation against a generated chapter to confirm deterministic reproducibility.",
+      "description": "Runs SHA-256 digest verification on a chapter to confirm content integrity and mark it as verified.",
       "displayName": "Verify Chapter Integrity",
       "operations": [
         {
@@ -846,6 +963,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterNumber": {
           "dataType": {
             "type": "integer"
@@ -953,12 +1079,12 @@
             }
           }
         },
-        "graphHash": {
+        "integrityDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GraphHash",
+          "displayName": "IntegrityDigest",
           "required": true,
           "typeClasses": []
         },
@@ -968,6 +1094,24 @@
           },
           "description": "",
           "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-syosetsuka under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KakushuServer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,10 +1260,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "registeredGraphs",
+          "apiName": "backingStores",
           "cardinality": "MANY",
-          "displayName": "registeredGraphs",
-          "linkTypeRid": "ri.KakushuServer.kakushu-server-registers-graph.KotobaGraph",
+          "displayName": "backingStores",
+          "linkTypeRid": "ri.KakushuServer.kakushu-server-hosts-store.KakushuStore",
+          "objectTypeApiName": "KakushuStore",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "servedGraphs",
+          "cardinality": "MANY",
+          "displayName": "servedGraphs",
+          "linkTypeRid": "ri.KakushuServer.kakushu-server-serves-graph.KotobaGraph",
           "objectTypeApiName": "KotobaGraph",
           "status": "ACTIVE"
         }
@@ -1136,8 +1280,8 @@
         "aliases": [],
         "apiName": "KakushuServer",
         "datasources": [],
-        "description": "A running instance of the syosetsuka graph server (http-kit + reitit) that serves the 13 registered graphs.",
-        "displayName": "Kakushu Server Instance",
+        "description": "The Clojure graph server instance that orchestrates Kotoba graph resolution and XRPC endpoints.",
+        "displayName": "Kakushu Graph Server",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1146,6 +1290,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KakushuServer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1206,12 +1362,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hostname": {
+          "graphCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "Hostname",
-            "rid": "ri.KakushuServer.hostname",
+            "displayName": "GraphCount",
+            "rid": "ri.KakushuServer.graphCount",
             "status": {
               "type": "active"
             },
@@ -1230,36 +1386,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "port": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Port",
-            "rid": "ri.KakushuServer.port",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registeredGraphCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RegisteredGraphCount",
-            "rid": "ri.KakushuServer.registeredGraphCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
+          "lastHealthCheckAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.KakushuServer.startedAt",
+            "displayName": "LastHealthCheckAt",
+            "rid": "ri.KakushuServer.lastHealthCheckAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KakushuServer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KakushuServer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serverName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServerName",
+            "rid": "ri.KakushuServer.serverName",
             "status": {
               "type": "active"
             },
@@ -1300,7 +1468,7 @@
     "KakushuStore": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,12 +1477,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "storedChapter",
+          "apiName": "hostingServer",
           "cardinality": "ONE",
-          "displayName": "storedChapter",
+          "displayName": "hostingServer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Wa.wa-stored-in-kakushu.KakushuStore",
-          "objectTypeApiName": "Wa",
+          "linkTypeRid": "ri.KakushuServer.kakushu-server-hosts-store.KakushuStore",
+          "objectTypeApiName": "KakushuServer",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "registeredGraphs",
+          "cardinality": "MANY",
+          "displayName": "registeredGraphs",
+          "linkTypeRid": "ri.KakushuStore.kakushu-store-registers-graph.KotobaGraph",
+          "objectTypeApiName": "KotobaGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1322,8 +1498,8 @@
         "aliases": [],
         "apiName": "KakushuStore",
         "datasources": [],
-        "description": "A record in the Kakushu (CACAO) store that tracks the state and provenance of generated content artifacts.",
-        "displayName": "Kakushu Store Record",
+        "description": "A persistent store backing the Kakushu graph server, holding graph definitions and verification records.",
+        "displayName": "Kakushu Store",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1332,12 +1508,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checksum": {
+          "archivedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ArchivedAt",
+            "rid": "ri.KakushuStore.archivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Checksum",
-            "rid": "ri.KakushuStore.checksum",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KakushuStore.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1416,36 +1604,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.KakushuStore.payloadSizeBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "storeKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StoreKey",
-            "rid": "ri.KakushuStore.storeKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KakushuStore.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storedAt": {
+          "recordCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "StoredAt",
-            "rid": "ri.KakushuStore.storedAt",
+            "displayName": "RecordCount",
+            "rid": "ri.KakushuStore.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KakushuStore.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StoreName",
+            "rid": "ri.KakushuStore.storeName",
             "status": {
               "type": "active"
             },
@@ -1486,7 +1686,7 @@
     "KotobaGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1495,20 +1695,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatedChapter",
+          "apiName": "backingStore",
           "cardinality": "ONE",
-          "displayName": "generatedChapter",
+          "displayName": "backingStore",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Wa.wa-generated-by-graph.KotobaGraph",
-          "objectTypeApiName": "Wa",
+          "linkTypeRid": "ri.KakushuStore.kakushu-store-registers-graph.KotobaGraph",
+          "objectTypeApiName": "KakushuStore",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostingServer",
+          "apiName": "servingServer",
           "cardinality": "ONE",
-          "displayName": "hostingServer",
+          "displayName": "servingServer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KakushuServer.kakushu-server-registers-graph.KotobaGraph",
+          "linkTypeRid": "ri.KakushuServer.kakushu-server-serves-graph.KotobaGraph",
           "objectTypeApiName": "KakushuServer",
           "status": "ACTIVE"
         }
@@ -1517,8 +1717,8 @@
         "aliases": [],
         "apiName": "KotobaGraph",
         "datasources": [],
-        "description": "A graph definition in the Kotoba DSL used by the syosetsuka server to orchestrate deterministic content generation pipelines.",
-        "displayName": "Kotoba Graph Definition",
+        "description": "A Kotoba S-form graph definition registered in the Kakushu graph server for deterministic resolution.",
+        "displayName": "Kotoba Graph",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1527,24 +1727,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KotobaGraph.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaGraph.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "EdgeCount",
-            "rid": "ri.KotobaGraph.edgeCount",
+            "displayName": "CreatedAt",
+            "rid": "ri.KotobaGraph.createdAt",
             "status": {
               "type": "active"
             },
@@ -1611,24 +1811,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeterministic": {
+          "graphType": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeterministic",
-            "rid": "ri.KotobaGraph.isDeterministic",
+            "displayName": "GraphType",
+            "rid": "ri.KotobaGraph.graphType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "isRegistered": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.KotobaGraph.lastModifiedAt",
+            "displayName": "IsRegistered",
+            "rid": "ri.KotobaGraph.isRegistered",
             "status": {
               "type": "active"
             },
@@ -1641,6 +1841,42 @@
             },
             "displayName": "NodeCount",
             "rid": "ri.KotobaGraph.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaGraph.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.KotobaGraph.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaGraph.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1681,7 +1917,7 @@
     "Sakuhin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1690,11 +1926,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingAuthor",
+          "apiName": "authorPersona",
           "cardinality": "ONE",
-          "displayName": "producingAuthor",
+          "displayName": "authorPersona",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Sakusha.sakusha-produces-sakuhin.Sakuhin",
+          "linkTypeRid": "ri.Sakusha.sakusha-owns-sakuhin.Sakuhin",
           "objectTypeApiName": "Sakusha",
           "status": "ACTIVE"
         },
@@ -1711,7 +1947,7 @@
         "aliases": [],
         "apiName": "Sakuhin",
         "datasources": [],
-        "description": "A serialized web novel work produced by an AI author persona, containing one or more chapters.",
+        "description": "A serialized web novel work composed of multiple chapters, owned by an author persona.",
         "displayName": "Serialized Work",
         "icon": {
           "color": "#2D72D2",
@@ -1721,6 +1957,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Sakuhin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chapterCount": {
             "dataType": {
               "type": "integer"
@@ -1781,18 +2029,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genreCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GenreCode",
-            "rid": "ri.Sakuhin.genreCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1805,12 +2041,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isSerialized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.Sakuhin.isPublished",
+            "displayName": "IsSerialized",
+            "rid": "ri.Sakuhin.isSerialized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastPublishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastPublishedAt",
+            "rid": "ri.Sakuhin.lastPublishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Sakuhin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Sakuhin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "synopsis": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Synopsis",
+            "rid": "ri.Sakuhin.synopsis",
             "status": {
               "type": "active"
             },
@@ -1852,18 +2136,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCountTotal": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCountTotal",
-            "rid": "ri.Sakuhin.wordCountTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Sakuhin",
@@ -1875,7 +2147,7 @@
     "Sakusha": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1884,11 +2156,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedWorks",
+          "apiName": "ownedWorks",
           "cardinality": "MANY",
-          "displayName": "producedWorks",
-          "linkTypeRid": "ri.Sakusha.sakusha-produces-sakuhin.Sakuhin",
+          "displayName": "ownedWorks",
+          "linkTypeRid": "ri.Sakusha.sakusha-owns-sakuhin.Sakuhin",
           "objectTypeApiName": "Sakuhin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.syosetsuka-ai-web-novel-to-repository-anchor.Sakusha",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.syosetsuka-ai-web-novel-to-canonical-parent.Sakusha",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1896,7 +2186,7 @@
         "aliases": [],
         "apiName": "Sakusha",
         "datasources": [],
-        "description": "An AI-generated author persona that defines the creative voice and style parameters for serialized fiction production.",
+        "description": "An AI-generated author persona that defines the voice, genre, and stylistic constraints for novel generation.",
         "displayName": "Author Persona",
         "icon": {
           "color": "#2D72D2",
@@ -1906,6 +2196,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Sakusha.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1954,12 +2256,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationCount": {
+          "genrePreference": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "GenerationCount",
-            "rid": "ri.Sakusha.generationCount",
+            "displayName": "GenrePreference",
+            "rid": "ri.Sakusha.genrePreference",
             "status": {
               "type": "active"
             },
@@ -1990,36 +2292,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastActiveAt",
-            "rid": "ri.Sakusha.lastActiveAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Sakusha.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "penName": {
+          "personaName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PenName",
-            "rid": "ri.Sakusha.penName",
+            "displayName": "PersonaName",
+            "rid": "ri.Sakusha.personaName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "styleSeed": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StyleSeed",
-            "rid": "ri.Sakusha.styleSeed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Sakusha.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2049,6 +2351,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "writingStyleSeed": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WritingStyleSeed",
+            "rid": "ri.Sakusha.writingStyleSeed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Sakusha",
@@ -2060,7 +2374,7 @@
     "Wa": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2076,29 +2390,13 @@
           "linkTypeRid": "ri.Sakuhin.sakuhin-contains-wa.Wa",
           "objectTypeApiName": "Sakuhin",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "generatingGraphs",
-          "cardinality": "MANY",
-          "displayName": "generatingGraphs",
-          "linkTypeRid": "ri.Wa.wa-generated-by-graph.KotobaGraph",
-          "objectTypeApiName": "KotobaGraph",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "storeRecords",
-          "cardinality": "MANY",
-          "displayName": "storeRecords",
-          "linkTypeRid": "ri.Wa.wa-stored-in-kakushu.KakushuStore",
-          "objectTypeApiName": "KakushuStore",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "Wa",
         "datasources": [],
-        "description": "A single chapter of a serialized work, generated through the deterministic graph pipeline.",
+        "description": "A single chapter of a serialized work, generated by the AI pipeline and subject to integrity verification.",
         "displayName": "Chapter",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2406,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Wa.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chapterNumber": {
             "dataType": {
               "type": "integer"
@@ -2192,12 +2502,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphHash": {
+          "integrityDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GraphHash",
-            "rid": "ri.Wa.graphHash",
+            "displayName": "IntegrityDigest",
+            "rid": "ri.Wa.integrityDigest",
             "status": {
               "type": "active"
             },
@@ -2210,6 +2520,30 @@
             },
             "displayName": "IsVerified",
             "rid": "ri.Wa.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Wa.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Wa.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2592,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "syosetsukaAiWebNovelGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "syosetsukaAiWebNovelGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.syosetsuka-ai-web-novel-to-repository-anchor.Sakusha",
+          "objectTypeApiName": "Sakusha",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "syosetsukaAiWebNovelDomainItems",
+          "cardinality": "MANY",
+          "displayName": "syosetsukaAiWebNovelDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.syosetsuka-ai-web-novel-to-canonical-parent.Sakusha",
+          "objectTypeApiName": "Sakusha",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSyosetsuka",
-    "description": "Ontology for the AI-generated web novel supply-side platform where author personas, serialized works, and chapters are deterministically scaffolded and graph-verified.",
-    "displayName": "Syosetsuka AI Web Novel Platform",
+    "description": "Ontology for an AI-driven web novel generation platform where author personas, serialized works, chapters, and Kotoba graph stores are governed as first-class artifacts.",
+    "displayName": "Syosetsuka AI Web Novel Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-syosetsuka-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

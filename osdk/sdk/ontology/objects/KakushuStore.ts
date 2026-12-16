@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Wa } from './Wa.js';
+import type { KakushuServer } from './KakushuServer.js';
+import type { KotobaGraph } from './KotobaGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,39 @@ import type {
 
 export namespace KakushuStore {
   export type PropertyKeys =
-    | 'checksum'
+    | 'archivedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isArchived'
-    | 'payloadSizeBytes'
-    | 'storedAt'
-    | 'storeKey'
+    | 'ontologyVerificationState'
+    | 'recordCount'
+    | 'repositoryAnchorId'
+    | 'storeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly storedChapter: $SingleLinkAccessor<Wa>;
+    readonly hostingServer: $SingleLinkAccessor<KakushuServer>;
+    readonly registeredGraphs: KotobaGraph.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Checksum'
+     *   display name: 'ArchivedAt'
      */
-    readonly checksum: $PropType['string'] | undefined;
+    readonly archivedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +90,27 @@ export namespace KakushuStore {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoredAt'
+     *   display name: 'RecordCount'
      */
-    readonly storedAt: $PropType['timestamp'] | undefined;
+    readonly recordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreKey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storeKey: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StoreName'
+     */
+    readonly storeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +153,8 @@ export interface KakushuStore extends $ObjectTypeDefinition {
     strictProps: KakushuStore.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KakushuStore';
-    description: 'A record in the Kakushu (CACAO) store that tracks the state and provenance of generated content artifacts.';
-    displayName: 'Kakushu Store Record';
+    description: 'A persistent store backing the Kakushu graph server, holding graph definitions and verification records.';
+    displayName: 'Kakushu Store';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +162,14 @@ export interface KakushuStore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      storedChapter: $ObjectMetadata.Link<Wa, false>;
+      hostingServer: $ObjectMetadata.Link<KakushuServer, false>;
+      registeredGraphs: $ObjectMetadata.Link<KotobaGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +178,15 @@ export interface KakushuStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Checksum'
+       *   display name: 'ArchivedAt'
        */
-      checksum: $PropertyDef<'string', 'nullable', 'single'>;
+      archivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +226,27 @@ export interface KakushuStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoredAt'
+       *   display name: 'RecordCount'
        */
-      storedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreKey'
+       *   display name: 'RepositoryAnchorId'
        */
-      storeKey: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StoreName'
+       */
+      storeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
