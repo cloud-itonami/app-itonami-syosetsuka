@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKakushuGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    edgeCount: {
-      displayName: 'EdgeCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +53,41 @@ export namespace registerKakushuGraph {
       nullable: false;
       type: 'string';
     };
-    isDeterministic: {
-      displayName: 'IsDeterministic';
+    graphType: {
+      displayName: 'GraphType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
-    };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     nodeCount: {
       displayName: 'NodeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace registerKakushuGraph {
   };
 
   /**
-   * Registers a new graph definition in the syosetsuka registry for server-side orchestration.
+   * Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly edgeCount: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +121,17 @@ export namespace registerKakushuGraph {
 
     readonly graphName: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeterministic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly graphType: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerKakushuGraph {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new graph definition in the syosetsuka registry for server-side orchestration.
+     * Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKakushuGraph.Params,
@@ -132,29 +156,32 @@ export namespace registerKakushuGraph {
 }
 
 /**
- * Registers a new graph definition in the syosetsuka registry for server-side orchestration.
+ * Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} edgeCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} graphName
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeterministic]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} graphType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
  * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerKakushuGraph extends ActionDefinition<registerKakushuGraph.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKakushuGraph';
-    description: 'Registers a new graph definition in the syosetsuka registry for server-side orchestration.';
+    description: 'Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.';
     displayName: 'Register Kotoba Graph';
     modifiedEntities: {
       KotobaGraph: {

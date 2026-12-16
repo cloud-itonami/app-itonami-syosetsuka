@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Wa } from './Wa.js';
+import type { KakushuStore } from './KakushuStore.js';
 import type { KakushuServer } from './KakushuServer.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +18,40 @@ import type {
 
 export namespace KotobaGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'edgeCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'graphName'
-    | 'isDeterministic'
-    | 'lastModifiedAt'
+    | 'graphType'
+    | 'isRegistered'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generatedChapter: $SingleLinkAccessor<Wa>;
-    readonly hostingServer: $SingleLinkAccessor<KakushuServer>;
+    readonly backingStore: $SingleLinkAccessor<KakushuStore>;
+    readonly servingServer: $SingleLinkAccessor<KakushuServer>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdgeCount'
+     *   display name: 'CreatedAt'
      */
-    readonly edgeCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +85,39 @@ export namespace KotobaGraph {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterministic'
+     *   display name: 'GraphType'
      */
-    readonly isDeterministic: $PropType['boolean'] | undefined;
+    readonly graphType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'IsRegistered'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'NodeCount'
      */
     readonly nodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface KotobaGraph extends $ObjectTypeDefinition {
     strictProps: KotobaGraph.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaGraph';
-    description: 'A graph definition in the Kotoba DSL used by the syosetsuka server to orchestrate deterministic content generation pipelines.';
-    displayName: 'Kotoba Graph Definition';
+    description: 'A Kotoba S-form graph definition registered in the Kakushu graph server for deterministic resolution.';
+    displayName: 'Kotoba Graph';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +169,14 @@ export interface KotobaGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedChapter: $ObjectMetadata.Link<Wa, false>;
-      hostingServer: $ObjectMetadata.Link<KakushuServer, false>;
+      backingStore: $ObjectMetadata.Link<KakushuStore, false>;
+      servingServer: $ObjectMetadata.Link<KakushuServer, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,15 @@ export interface KotobaGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdgeCount'
+       *   display name: 'CreatedAt'
        */
-      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +227,39 @@ export interface KotobaGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterministic'
+       *   display name: 'GraphType'
        */
-      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      graphType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'IsRegistered'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'NodeCount'
        */
       nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

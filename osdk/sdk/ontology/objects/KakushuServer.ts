@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KakushuStore } from './KakushuStore.js';
 import type { KotobaGraph } from './KotobaGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,33 @@ import type {
 
 export namespace KakushuServer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hostname'
+    | 'graphCount'
     | 'isHealthy'
-    | 'port'
-    | 'registeredGraphCount'
-    | 'startedAt'
+    | 'lastHealthCheckAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serverName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registeredGraphs: KotobaGraph.ObjectSet;
+    readonly backingStores: KakushuStore.ObjectSet;
+    readonly servedGraphs: KotobaGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +78,9 @@ export namespace KakushuServer {
     /**
      *   property status: active
      *
-     *   display name: 'Hostname'
+     *   display name: 'GraphCount'
      */
-    readonly hostname: $PropType['string'] | undefined;
+    readonly graphCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +90,27 @@ export namespace KakushuServer {
     /**
      *   property status: active
      *
-     *   display name: 'Port'
+     *   display name: 'LastHealthCheckAt'
      */
-    readonly port: $PropType['integer'] | undefined;
+    readonly lastHealthCheckAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredGraphCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredGraphCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServerName'
+     */
+    readonly serverName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +153,8 @@ export interface KakushuServer extends $ObjectTypeDefinition {
     strictProps: KakushuServer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KakushuServer';
-    description: 'A running instance of the syosetsuka graph server (http-kit + reitit) that serves the 13 registered graphs.';
-    displayName: 'Kakushu Server Instance';
+    description: 'The Clojure graph server instance that orchestrates Kotoba graph resolution and XRPC endpoints.';
+    displayName: 'Kakushu Graph Server';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +162,25 @@ export interface KakushuServer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registeredGraphs: $ObjectMetadata.Link<KotobaGraph, true>;
+      backingStores: $ObjectMetadata.Link<KakushuStore, true>;
+      servedGraphs: $ObjectMetadata.Link<KotobaGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +214,9 @@ export interface KakushuServer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Hostname'
+       *   display name: 'GraphCount'
        */
-      hostname: $PropertyDef<'string', 'nullable', 'single'>;
+      graphCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +226,27 @@ export interface KakushuServer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Port'
+       *   display name: 'LastHealthCheckAt'
        */
-      port: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastHealthCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredGraphCount'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredGraphCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServerName'
+       */
+      serverName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Sakuhin } from './Sakuhin.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,34 @@ import type {
 
 export namespace Sakusha {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationCount'
+    | 'genrePreference'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastActiveAt'
-    | 'penName'
-    | 'styleSeed'
+    | 'ontologyVerificationState'
+    | 'personaName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'writingStyleSeed';
 
   export interface Links {
-    readonly producedWorks: Sakuhin.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ownedWorks: Sakuhin.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +74,9 @@ export namespace Sakusha {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationCount'
+     *   display name: 'GenrePreference'
      */
-    readonly generationCount: $PropType['integer'] | undefined;
+    readonly genrePreference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +92,21 @@ export namespace Sakusha {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PenName'
+     *   display name: 'PersonaName'
      */
-    readonly penName: $PropType['string'] | undefined;
+    readonly personaName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StyleSeed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly styleSeed: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +119,12 @@ export namespace Sakusha {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WritingStyleSeed'
+     */
+    readonly writingStyleSeed: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +155,7 @@ export interface Sakusha extends $ObjectTypeDefinition {
     strictProps: Sakusha.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Sakusha';
-    description: 'An AI-generated author persona that defines the creative voice and style parameters for serialized fiction production.';
+    description: 'An AI-generated author persona that defines the voice, genre, and stylistic constraints for novel generation.';
     displayName: 'Author Persona';
     icon: {
       type: 'blueprint';
@@ -146,18 +164,26 @@ export interface Sakusha extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedWorks: $ObjectMetadata.Link<Sakuhin, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ownedWorks: $ObjectMetadata.Link<Sakuhin, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +211,9 @@ export interface Sakusha extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationCount'
+       *   display name: 'GenrePreference'
        */
-      generationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      genrePreference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface Sakusha extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PenName'
+       *   display name: 'PersonaName'
        */
-      penName: $PropertyDef<'string', 'nullable', 'single'>;
+      personaName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StyleSeed'
+       *   display name: 'RepositoryAnchorId'
        */
-      styleSeed: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +256,12 @@ export interface Sakusha extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WritingStyleSeed'
+       */
+      writingStyleSeed: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Sakusha';
     status: 'ACTIVE';

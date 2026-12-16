@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateWaChapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chapterNumber: {
       displayName: 'ChapterNumber';
       multiplicity: false;
@@ -53,8 +59,8 @@ export namespace generateWaChapter {
       nullable: false;
       type: 'string';
     };
-    graphHash: {
-      displayName: 'GraphHash';
+    integrityDigest: {
+      displayName: 'IntegrityDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -64,6 +70,18 @@ export namespace generateWaChapter {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace generateWaChapter {
   };
 
   /**
-   * Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.
+   * Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chapterNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -103,9 +123,13 @@ export namespace generateWaChapter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphHash: ActionParam.PrimitiveType<'string'>;
+    readonly integrityDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace generateWaChapter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.
+     * Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateWaChapter.Params,
@@ -132,12 +156,13 @@ export namespace generateWaChapter {
 }
 
 /**
- * Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.
+ * Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chapterNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,8 +170,10 @@ export namespace generateWaChapter {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} graphHash
+ * @param {ActionParam.PrimitiveType<"string">} integrityDigest
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} wordCount
@@ -154,7 +181,7 @@ export namespace generateWaChapter {
 export interface generateWaChapter extends ActionDefinition<generateWaChapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateWaChapter';
-    description: 'Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.';
+    description: 'Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.';
     displayName: 'Generate Chapter';
     modifiedEntities: {
       Wa: {

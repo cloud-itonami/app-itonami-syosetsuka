@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-syosetsuka under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,23 @@ export const objSakusha = defineObject({
   apiName: "Sakusha",
   displayName: "Author Persona",
   pluralDisplayName: "Author Personas",
-  description: "An AI-generated author persona that defines the creative voice and style parameters for serialized fiction production.",
+  description: "An AI-generated author persona that defines the voice, genre, and stylistic constraints for novel generation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    penName: str(),
-    styleSeed: str(),
-    generationCount: int(),
+    personaName: str(),
+    genrePreference: str(),
+    writingStyleSeed: str(),
     isActive: bool(),
-    lastActiveAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +154,24 @@ export const objSakuhin = defineObject({
   apiName: "Sakuhin",
   displayName: "Serialized Work",
   pluralDisplayName: "Serialized Works",
-  description: "A serialized web novel work produced by an AI author persona, containing one or more chapters.",
+  description: "A serialized web novel work composed of multiple chapters, owned by an author persona.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     title: str(),
-    genreCode: str(),
+    synopsis: str(),
     chapterCount: int(),
-    wordCountTotal: int(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isSerialized: bool(),
+    lastPublishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +181,7 @@ export const objWa = defineObject({
   apiName: "Wa",
   displayName: "Chapter",
   pluralDisplayName: "Chapters",
-  description: "A single chapter of a serialized work, generated through the deterministic graph pipeline.",
+  description: "A single chapter of a serialized work, generated by the AI pipeline and subject to integrity verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,61 +189,16 @@ export const objWa = defineObject({
     entityId: str(),
     chapterNumber: int(),
     wordCount: int(),
-    graphHash: str(),
+    integrityDigest: str(),
     isVerified: bool(),
     generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaGraph = defineObject({
-  apiName: "KotobaGraph",
-  displayName: "Kotoba Graph Definition",
-  pluralDisplayName: "Kotoba Graph Definitions",
-  description: "A graph definition in the Kotoba DSL used by the syosetsuka server to orchestrate deterministic content generation pipelines.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    graphName: str(),
-    nodeCount: int(),
-    edgeCount: int(),
-    isDeterministic: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKakushuStore = defineObject({
-  apiName: "KakushuStore",
-  displayName: "Kakushu Store Record",
-  pluralDisplayName: "Kakushu Store Records",
-  description: "A record in the Kakushu (CACAO) store that tracks the state and provenance of generated content artifacts.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    storeKey: str(),
-    payloadSizeBytes: int(),
-    checksum: str(),
-    isArchived: bool(),
-    storedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,45 +206,100 @@ export const objKakushuStore = defineObject({
 
 export const objKakushuServer = defineObject({
   apiName: "KakushuServer",
-  displayName: "Kakushu Server Instance",
-  pluralDisplayName: "Kakushu Server Instances",
-  description: "A running instance of the syosetsuka graph server (http-kit + reitit) that serves the 13 registered graphs.",
+  displayName: "Kakushu Graph Server",
+  pluralDisplayName: "Kakushu Graph Servers",
+  description: "The Clojure graph server instance that orchestrates Kotoba graph resolution and XRPC endpoints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    hostname: str(),
-    port: int(),
-    registeredGraphCount: int(),
+    serverName: str(),
+    graphCount: int(),
     isHealthy: bool(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastHealthCheckAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSakushaProducesSakuhin = defineLink({
-  apiName: "sakushaProducesSakuhin",
+export const objKakushuStore = defineObject({
+  apiName: "KakushuStore",
+  displayName: "Kakushu Store",
+  pluralDisplayName: "Kakushu Stores",
+  description: "A persistent store backing the Kakushu graph server, holding graph definitions and verification records.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    storeName: str(),
+    recordCount: int(),
+    isArchived: bool(),
+    archivedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaGraph = defineObject({
+  apiName: "KotobaGraph",
+  displayName: "Kotoba Graph",
+  pluralDisplayName: "Kotoba Graphs",
+  description: "A Kotoba S-form graph definition registered in the Kakushu graph server for deterministic resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    graphName: str(),
+    graphType: str(),
+    nodeCount: int(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkSakushaOwnsSakuhin = defineLink({
+  apiName: "sakushaOwnsSakuhin",
   one: {
     object: objSakusha,
     metadata: {
-      apiName: "producedWorks",
-      displayName: "producedWorks",
-      pluralDisplayName: "producedWorks",
+      apiName: "ownedWorks",
+      displayName: "ownedWorks",
+      pluralDisplayName: "ownedWorks",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSakuhin,
     metadata: {
-      apiName: "producingAuthor",
-      displayName: "producingAuthor",
-      pluralDisplayName: "producingAuthor",
+      apiName: "authorPersona",
+      displayName: "authorPersona",
+      pluralDisplayName: "authorPersona",
       visibility: "NORMAL",
     },
   },
@@ -270,65 +329,19 @@ export const linkSakuhinContainsWa = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWaGeneratedByGraph = defineLink({
-  apiName: "waGeneratedByGraph",
+export const linkKakushuServerHostsStore = defineLink({
+  apiName: "kakushuServerHostsStore",
   one: {
-    object: objWa,
+    object: objKakushuServer,
     metadata: {
-      apiName: "generatingGraphs",
-      displayName: "generatingGraphs",
-      pluralDisplayName: "generatingGraphs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKotobaGraph,
-    metadata: {
-      apiName: "generatedChapter",
-      displayName: "generatedChapter",
-      pluralDisplayName: "generatedChapter",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkWaStoredInKakushu = defineLink({
-  apiName: "waStoredInKakushu",
-  one: {
-    object: objWa,
-    metadata: {
-      apiName: "storeRecords",
-      displayName: "storeRecords",
-      pluralDisplayName: "storeRecords",
+      apiName: "backingStores",
+      displayName: "backingStores",
+      pluralDisplayName: "backingStores",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKakushuStore,
-    metadata: {
-      apiName: "storedChapter",
-      displayName: "storedChapter",
-      pluralDisplayName: "storedChapter",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkKakushuServerRegistersGraph = defineLink({
-  apiName: "kakushuServerRegistersGraph",
-  one: {
-    object: objKakushuServer,
-    metadata: {
-      apiName: "registeredGraphs",
-      displayName: "registeredGraphs",
-      pluralDisplayName: "registeredGraphs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKotobaGraph,
     metadata: {
       apiName: "hostingServer",
       displayName: "hostingServer",
@@ -339,17 +352,109 @@ export const linkKakushuServerRegistersGraph = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkKakushuStoreRegistersGraph = defineLink({
+  apiName: "kakushuStoreRegistersGraph",
+  one: {
+    object: objKakushuStore,
+    metadata: {
+      apiName: "registeredGraphs",
+      displayName: "registeredGraphs",
+      pluralDisplayName: "registeredGraphs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaGraph,
+    metadata: {
+      apiName: "backingStore",
+      displayName: "backingStore",
+      pluralDisplayName: "backingStore",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkKakushuServerServesGraph = defineLink({
+  apiName: "kakushuServerServesGraph",
+  one: {
+    object: objKakushuServer,
+    metadata: {
+      apiName: "servedGraphs",
+      displayName: "servedGraphs",
+      pluralDisplayName: "servedGraphs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaGraph,
+    metadata: {
+      apiName: "servingServer",
+      displayName: "servingServer",
+      pluralDisplayName: "servingServer",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "syosetsukaAiWebNovelToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "syosetsukaAiWebNovelGovernedRecords",
+      displayName: "syosetsukaAiWebNovelGovernedRecords",
+      pluralDisplayName: "syosetsukaAiWebNovelGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakusha,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "syosetsukaAiWebNovelToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "syosetsukaAiWebNovelDomainItems",
+      displayName: "syosetsukaAiWebNovelDomainItems",
+      pluralDisplayName: "syosetsukaAiWebNovelDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakusha,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateSakushaPersona = defineCreateObjectAction({
   objectType: objSakusha,
   apiName: "create-sakusha-persona",
   displayName: "Create Author Persona",
-  description: "Registers a new AI author persona with a deterministic style seed for content generation.",
+  description: "Registers a new AI author persona with genre preference and deterministic writing style seed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    penName: reqStr(),
-    styleSeed: reqStr(),
-    generationCount: reqInt(),
+    personaName: reqStr(),
+    genrePreference: reqStr(),
+    writingStyleSeed: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,12 +467,12 @@ export const actionScaffoldSakuhin = defineCreateObjectAction({
   objectType: objSakuhin,
   apiName: "scaffold-sakuhin",
   displayName: "Scaffold Serialized Work",
-  description: "Creates a new serialized work record linked to an author persona and initializes the chapter pipeline.",
+  description: "Creates a new serialized work skeleton linked to an author persona, ready for chapter generation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     title: reqStr(),
-    genreCode: reqStr(),
+    synopsis: reqStr(),
     chapterCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -381,13 +486,13 @@ export const actionGenerateWaChapter = defineCreateObjectAction({
   objectType: objWa,
   apiName: "generate-wa-chapter",
   displayName: "Generate Chapter",
-  description: "Triggers deterministic chapter generation through the Kotoba graph pipeline and records the graph hash.",
+  description: "Triggers AI generation of a new chapter for a serialized work, computing the integrity digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chapterNumber: reqInt(),
     wordCount: reqInt(),
-    graphHash: reqStr(),
+    integrityDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +505,13 @@ export const actionVerifyWaIntegrity = defineCreateObjectAction({
   objectType: objWa,
   apiName: "verify-wa-integrity",
   displayName: "Verify Chapter Integrity",
-  description: "Runs verify_store validation against a generated chapter to confirm deterministic reproducibility.",
+  description: "Runs SHA-256 digest verification on a chapter to confirm content integrity and mark it as verified.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chapterNumber: reqInt(),
     wordCount: reqInt(),
-    graphHash: reqStr(),
+    integrityDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +524,13 @@ export const actionRegisterKakushuGraph = defineCreateObjectAction({
   objectType: objKotobaGraph,
   apiName: "register-kakushu-graph",
   displayName: "Register Kotoba Graph",
-  description: "Registers a new graph definition in the syosetsuka registry for server-side orchestration.",
+  description: "Registers a Kotoba S-form graph definition into the Kakushu store for deterministic graph resolution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     graphName: reqStr(),
+    graphType: reqStr(),
     nodeCount: reqInt(),
-    edgeCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,14 +542,14 @@ export const actionRegisterKakushuGraph = defineCreateObjectAction({
 export const actionArchiveKakushuRecord = defineCreateObjectAction({
   objectType: objKakushuStore,
   apiName: "archive-kakushu-record",
-  displayName: "Archive Store Record",
-  description: "Marks a Kakushu store record as archived after its associated chapter has been published.",
+  displayName: "Archive Kakushu Record",
+  description: "Archives a Kakushu store, freezing its record set and marking it as no longer active.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    storeKey: reqStr(),
-    payloadSizeBytes: reqInt(),
-    checksum: reqStr(),
+    storeName: reqStr(),
+    recordCount: reqInt(),
+    isArchived: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
